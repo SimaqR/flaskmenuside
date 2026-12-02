@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - LEMA 2000{% endblock %}
+{% block content %}
+<main class="page-shell">
+    <header class="page-heading">
+        <p class="eyebrow">Member account</p>
+        <h1>Welcome, {{ username }}!</h1>
+        <p>Manage your shopping session and continue browsing.</p>
+    </header>
+    <section class="dashboard-grid">
+        <article class="dashboard-card">
+            <span>Cart items</span>
+            <strong>{{ cart_count }}</strong>
+            <a href="{{ url_for('cart') }}">View cart</a>
+        </article>
+        <article class="dashboard-card">
+            <span>Cart total</span>
+            <strong>{{ "%.2f"|format(cart_total) }} kr</strong>
+            <a href="{{ url_for('menu') }}">Continue shopping</a>
+        </article>
+    </section>
+</main>
+{% endblock %}

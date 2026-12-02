@@ -1,0 +1,91 @@
+
+{% extends "base.html" %}
+{% block title %}LEMA 2000 - Fresh groceries{% endblock %}
+{% block content %}
+<main>
+    <section class="hero">
+        <div class="hero-content">
+            <p class="eyebrow">Nye tilbud hver uke</p>
+            <h1>God mat. Lave priser. Hver dag.</h1>
+            <p>Finn friske råvarer og ukens beste tilbud hos LEMA 2000.</p>
+            <a class="button hero-button" href="{{ url_for('menu') }}">Se ukens tilbud</a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+            <div class="bag">
+                <span class="bag-bread">&#129366;</span>
+                <span class="bag-leaf">&#129388;</span>
+                <span class="bag-baguette">&#129366;</span>
+            </div>
+            <div class="hero-vegetables">
+                <span>&#127813;</span><span>&#127798;</span><span>&#129365;</span>
+            </div>
+            <div class="hero-sticker">billigst<br><strong>nå</strong></div>
+        </div>
+    </section>
+
+    <section class="offers-section">
+        <div class="section-heading">
+            <div><p class="eyebrow">Siste tilbud</p><h2>Ukens kjøp</h2></div>
+            <a href="{{ url_for('menu') }}">Se alle tilbud &rarr;</a>
+        </div>
+        <div class="offer-grid">
+            <article class="offer-card">
+                <span class="category-label">Frukt</span>
+                <div class="offer-image banana">&#127820;</div>
+                <p class="offer-name">Bananer</p>
+                <p class="offer-detail">ca. 220 g/stykk</p>
+                <strong class="offer-price">19<small>,90 kr</small></strong>
+            </article>
+            <article class="offer-card">
+                <span class="category-label">Ferskt</span>
+                <div class="offer-image salmon">&#128031;</div>
+                <p class="offer-name">Fersk laksefilet</p>
+                <p class="offer-detail">utvalgt vare</p>
+                <strong class="offer-price">79<small>,90 kr</small></strong>
+            </article>
+            <article class="offer-card">
+                <span class="category-label">Frukt og grønt</span>
+                <div class="offer-image tomatoes">&#127813;</div>
+                <p class="offer-name">Norsk tomat</p>
+                <p class="offer-detail">utvalgt vare</p>
+                <strong class="offer-price">24<small>,90 kr</small></strong>
+            </article>
+            <article class="offer-card">
+                <span class="category-label">Frukt og grønt</span>
+                <div class="offer-image avocado"><img src="{{ url_for('static', filename='images/avocados.png') }}" alt="Avokado"></div>
+                <p class="offer-name">Avokado</p>
+                <p class="offer-detail">stykk</p>
+                <strong class="offer-price">29<small>,90 kr</small></strong>
+            </article>
+        </div>
+    </section>
+
+    <section class="inspiration-section">
+        <div class="section-heading">
+            <div><p class="eyebrow">Lekker middag</p><h2>Hva blir det til middag?</h2></div>
+            <a href="{{ url_for('menu') }}">Se flere oppskrifter &rarr;</a>
+        </div>
+        <div class="recipe-grid">
+            <article class="recipe-card">
+                <div class="recipe-image recipe-one"><span>&#127858;</span></div>
+                <h3>Kremet pasta med grønnsaker</h3>
+                <p>En enkel og smakfull middag for hele familien.</p>
+            </article>
+            <article class="recipe-card">
+                <div class="recipe-image recipe-two"><span>&#127837;</span></div>
+                <h3>Ovnsbakt pasta med tomat</h3>
+                <p>Oppskrift med sesongens beste råvarer.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="newsletter">
+        <div><p class="eyebrow">LEMA-nyheter</p><h2>Finn dine nærmeste butikk.</h2></div>
+        <form action="{{ url_for('contact') }}" method="GET">
+            <label class="sr-only" for="shop-location">Skriv inn sted</label>
+            <input id="shop-location" type="text" name="location" placeholder="Skriv inn postnummer eller sted">
+            <button type="submit">Finn butikk</button>
+        </form>
+    </section>
+</main>
+{% endblock %}

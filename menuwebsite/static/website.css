@@ -1,0 +1,587 @@
+/* LEMA 2000 - Simple CSS */
+
+/* Main colours */
+:root {
+    --blue: #003da6;
+    --navy: #00245d;
+    --red: #e5232b;
+    --yellow: #ffdf42;
+    --muted: #56647a;
+    --light-blue: #edf3fc;
+}
+
+/* Basic setup */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-width: 320px;
+    font-family: Arial, sans-serif;
+    color: var(--navy);
+    background: white;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    cursor: pointer;
+    font: inherit;
+}
+
+/* Page */
+.site-shell {
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* Header */
+.header {
+    min-height: 84px;
+    padding: 0 5.5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: white;
+}
+
+.logo {
+    color: var(--blue);
+    font-size: 2rem;
+    font-weight: 900;
+    letter-spacing: -2px;
+}
+
+.logo strong {
+    color: var(--red);
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    font-weight: bold;
+}
+
+.navigation a:hover,
+.footer a:hover,
+.text-link:hover {
+    text-decoration: underline;
+}
+
+.menu-button {
+    display: none;
+    color: var(--blue);
+    background: none;
+    border: none;
+    font-weight: bold;
+}
+
+/* Hero section */
+.hero {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    min-height: 570px;
+    color: white;
+    background: var(--blue);
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 5rem 2rem 5rem 5.5%;
+}
+
+.eyebrow {
+    margin-bottom: 0.8rem;
+    color: var(--blue);
+    font-size: 0.75rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.hero-eyebrow {
+    color: white;
+}
+
+.hero h1 {
+    max-width: 620px;
+    font-size: clamp(3.25rem, 6.4vw, 5.25rem);
+    line-height: 0.96;
+    letter-spacing: -3px;
+    font-weight: 900;
+}
+
+.hero-copy {
+    max-width: 500px;
+    margin: 1.5rem 0 2rem;
+    font-size: 1.05rem;
+    line-height: 1.5;
+}
+
+.hero-visual {
+    min-height: 510px;
+    position: relative;
+}
+
+.hero-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.price-seal {
+    position: absolute;
+    right: 7%;
+    bottom: 9%;
+    width: 150px;
+    height: 150px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: var(--yellow);
+    color: var(--navy);
+    transform: rotate(-9deg);
+}
+
+.price-seal small {
+    font-size: 0.65rem;
+    font-weight: bold;
+}
+
+.price-seal strong {
+    font-size: 1.85rem;
+    font-weight: 900;
+}
+
+/* Buttons */
+.button {
+    min-height: 50px;
+    padding: 0 1.25rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    border: none;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px #00000029;
+}
+
+.button-light {
+    color: var(--blue);
+    background: white;
+}
+
+.button-blue {
+    color: white;
+    background: var(--blue);
+}
+
+/* General sections */
+.section {
+    padding: 5.5rem 5.5%;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 2rem;
+    margin-bottom: 2.2rem;
+}
+
+.section-heading h2,
+.store h2 {
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    line-height: 1.05;
+    letter-spacing: -1px;
+    font-weight: 800;
+}
+
+.section-heading p:not(.eyebrow),
+.store p:not(.eyebrow) {
+    margin-top: 0.65rem;
+    color: var(--muted);
+}
+
+.text-link {
+    flex-shrink: 0;
+    color: var(--blue);
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+/* Offers */
+.offer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+}
+
+.offer-card {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #dde3eb;
+    border-radius: 8px;
+    background: white;
+}
+
+.offer-card > img {
+    width: 100%;
+    aspect-ratio: 1.2;
+    object-fit: cover;
+}
+
+.category {
+    position: absolute;
+    top: 0.8rem;
+    left: 0.8rem;
+    padding: 0.45rem 0.55rem;
+    border-radius: 2px;
+    background: var(--yellow);
+    font-size: 0.56rem;
+    font-weight: bold;
+}
+
+.offer-content {
+    padding: 1.15rem;
+}
+
+.offer-content h3,
+.recipe-card h3 {
+    font-size: 1.15rem;
+    font-weight: bold;
+}
+
+.offer-content > p {
+    min-height: 2.5em;
+    margin: 0.35rem 0 0.7rem;
+    color: var(--muted);
+    font-size: 0.76rem;
+    line-height: 1.35;
+}
+
+.price {
+    display: flex;
+    align-items: flex-start;
+    color: var(--red);
+    font-weight: 900;
+}
+
+.price > span:first-child {
+    font-size: 3rem;
+    line-height: 1;
+}
+
+.price-meta {
+    display: flex;
+    flex-direction: column;
+    margin: 0.15rem 0 0 0.25rem;
+}
+
+.price-meta strong {
+    font-size: 1.15rem;
+}
+
+.price-meta small {
+    margin-top: 0.15rem;
+    color: var(--muted);
+    font-size: 0.65rem;
+    font-weight: normal;
+}
+
+/* Recipes */
+.recipes {
+    background: var(--light-blue);
+}
+
+.recipe-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+}
+
+.recipe-card {
+    overflow: hidden;
+    border-radius: 8px;
+    background: white;
+}
+
+.recipe-card img {
+    width: 100%;
+    aspect-ratio: 2.25;
+    object-fit: cover;
+}
+
+.recipe-card > div {
+    padding: 1.4rem;
+}
+
+.recipe-card > div > p:not(.recipe-meta) {
+    margin: 0.55rem 0 1.1rem;
+    color: var(--muted);
+    font-size: 0.88rem;
+}
+
+.recipe-meta {
+    margin-bottom: 0.6rem;
+    color: var(--blue);
+    font-size: 0.7rem;
+    font-weight: bold;
+}
+
+/* Store finder */
+.store {
+    display: grid;
+    grid-template-columns: 1fr 0.85fr;
+    align-items: center;
+    gap: 5rem;
+    padding: 4.5rem 5.5%;
+    background: var(--yellow);
+}
+
+.store p:not(.eyebrow) {
+    color: var(--navy);
+}
+
+.store-search {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.45rem;
+    border-radius: 6px;
+    background: white;
+}
+
+.store-search input {
+    width: 100%;
+    min-width: 0;
+    padding: 0 1rem;
+    border: none;
+    color: var(--navy);
+}
+
+.store-search input::placeholder {
+    color: var(--muted);
+}
+
+/* Footer */
+.footer {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2.5rem;
+    padding: 4rem 5.5% 2.5rem;
+    color: white;
+    background: var(--navy);
+}
+
+.footer-logo {
+    font-size: 1.7rem;
+    font-weight: 900;
+}
+
+.footer p,
+.footer small {
+    color: #c8d8f1;
+}
+
+.footer p {
+    margin-top: 0.55rem;
+}
+
+.footer nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 1.5rem;
+    font-size: 0.85rem;
+}
+
+.footer small {
+    grid-column: 1 / -1;
+    padding-top: 2rem;
+    border-top: 1px solid #35517c;
+    font-size: 0.7rem;
+}
+
+/* Hide text visually but keep it available to screen readers */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+/* Tablet */
+@media (max-width: 960px) {
+    .hero {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .offer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .store {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+    .header {
+        min-height: 70px;
+        padding: 0 1.25rem;
+        position: relative;
+    }
+
+    .menu-button {
+        display: block;
+    }
+
+    .navigation {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        z-index: 10;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 0.5rem 1.25rem 1rem;
+        background: white;
+        box-shadow: 0 14px 24px #00245d1f;
+    }
+
+    .navigation.is-open {
+        display: flex;
+    }
+
+    .navigation a {
+        padding: 0.9rem 0;
+        border-bottom: 1px solid #dde3eb;
+    }
+
+    .hero {
+        display: flex;
+        flex-direction: column;
+        min-height: auto;
+    }
+
+    .hero-content {
+        padding: 4rem 1.25rem 2rem;
+    }
+
+    .hero h1 {
+        max-width: 480px;
+        font-size: clamp(3rem, 15vw, 4.3rem);
+    }
+
+    .hero-visual {
+        min-height: 330px;
+    }
+
+    .price-seal {
+        width: 112px;
+        height: 112px;
+    }
+
+    .price-seal strong {
+        font-size: 1.4rem;
+    }
+
+    .section {
+        padding: 4rem 1.25rem;
+    }
+
+    .section-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .offer-grid,
+    .recipe-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .offer-card {
+        display: grid;
+        grid-template-columns: 42% 58%;
+    }
+
+    .offer-card > img {
+        height: 100%;
+        aspect-ratio: auto;
+    }
+
+    .offer-content {
+        padding: 1.3rem 1rem;
+    }
+
+    .category {
+        font-size: 0.5rem;
+    }
+
+    .recipe-card img {
+        aspect-ratio: 1.65;
+    }
+
+    .store {
+        grid-template-columns: 1fr;
+        padding: 4rem 1.25rem;
+    }
+
+    .store-search {
+        flex-direction: column;
+        padding: 0;
+        background: none;
+    }
+
+    .store-search input {
+        min-height: 54px;
+        border-radius: 4px;
+        background: white;
+    }
+
+    .footer {
+        grid-template-columns: 1fr;
+        padding: 3.5rem 1.25rem 2rem;
+    }
+
+    .footer nav {
+        flex-direction: column;
+        justify-content: flex-start;
+        gap: 1rem;
+    }
+}

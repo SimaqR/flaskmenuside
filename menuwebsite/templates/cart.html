@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Cart - LEMA 2000{% endblock %}
+{% block content %}
+<main class="page-shell">
+    <header class="page-heading">
+        <p class="eyebrow">Your shopping bag</p>
+        <h1>Cart</h1>
+    </header>
+    {% if items %}
+        <section class="cart-layout">
+            <div class="cart-items">
+                {% for item in items %}
+                    <article class="cart-item">
+                        <div>
+                            <h2>{{ item.name }}</h2>
+                            <p>{{ "%.2f"|format(item.price) }} kr each</p>
+                        </div>
+                        <form class="quantity-form" action="{{ url_for('update_cart', product_id=item.id) }}" method="POST">
+                            <label for="quantity-{{ item.id }}">Quantity</label>
+                            <input id="quantity-{{ item.id }}" type="number" name="quantity" value="{{ item.quantity }}" min="0" max="99">
+                            <button type="submit" class="button-small">Update</button>
+                        </form>
+                        <strong>{{ "%.2f"|format(item.subtotal) }} kr</strong>
+                        <form action="{{ url_for('remove_from_cart', product_id=item.id) }}" method="POST">
+                            <button type="submit" class="remove-button">Remove</button>
+                        </form>
+                    </article>
+                {% endfor %}
+            </div>
+            <aside class="cart-summary">
+                <h2>Order summary</h2>
+                <p><span>Subtotal</span><strong>{{ "%.2f"|format(total) }} kr</strong></p>
+                <form action="{{ url_for('checkout') }}" method="POST">
+                    <button type="submit">Place order</button>
+                </form>
+            </aside>
+        </section>
+    {% else %}
+        <section class="container empty-cart">
+            <h2>Your cart is empty</h2>
+            <p>Add an item from the menu to get started.</p>
+            <a class="button" href="{{ url_for('menu') }}">Browse Menu</a>
+        </section>
+    {% endif %}
+</main>
+{% endblock %}

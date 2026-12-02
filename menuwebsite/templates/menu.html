@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Menu - LEMA 2000{% endblock %}
+{% block content %}
+<main class="page-shell">
+    <header class="page-heading">
+        <p class="eyebrow">Groceries & essentials</p>
+        <h1>Our Menu</h1>
+        <p>Choose from a selection of fresh favourites.</p>
+    </header>
+    <section class="product-grid" aria-label="Products">
+        {% for product in products %}
+            <article class="product-card">
+                <div class="product-icon" aria-hidden="true">
+                    {% if product.icon == 'bread' %}&#127838;
+                    {% elif product.icon == 'apple' %}&#127822;
+                    {% elif product.icon == 'milk' %}&#129371;
+                    {% elif product.icon == 'cheese' %}&#129472;
+                    {% elif product.icon == 'eggs' %}&#129370;
+                    {% else %}&#9749;{% endif %}
+                </div>
+                <h2>{{ product.name }}</h2>
+                <p>{{ product.description }}</p>
+                <strong class="price">{{ "%.2f"|format(product.price) }} kr</strong>
+                <form action="{{ url_for('add_to_cart', product_id=product.id) }}" method="POST">
+                    <button type="submit">Add to cart</button>
+                </form>
+            </article>
+        {% endfor %}
+    </section>
+</main>
+{% endblock %}

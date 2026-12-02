@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Page not found - LEMA 2000{% endblock %}
+{% block content %}
+<main class="form-page">
+    <section class="container form-card">
+        <p class="eyebrow">Error 404</p>
+        <h1>Page not found</h1>
+        <p>The page you requested does not exist.</p>
+        <a class="button" href="{{ url_for('home') }}">Back to home</a>
+    </section>
+</main>
+{% endblock %}

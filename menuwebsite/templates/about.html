@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}About - LEMA 2000{% endblock %}
+{% block content %}
+<main class="page-shell">
+    <section class="container information-card">
+        <p class="eyebrow">About us</p>
+        <h1>Good food for everyday life</h1>
+        <p>LEMA 2000 brings fresh groceries and dependable everyday essentials together in one easy-to-use store.</p>
+        <p>Our goal is simple: clear choices, fair prices, and a welcoming experience for every customer.</p>
+        <a class="button" href="{{ url_for('menu') }}">Explore the menu</a>
+    </section>
+</main>
+{% endblock %}

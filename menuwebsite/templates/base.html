@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#063b25">
+    <meta name="description" content="{% block description %}Shop groceries, fresh produce and household essentials at LEMA 2000.{% endblock %}">
+    <title>{% block title %}LEMA 2000{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='website.css') }}">
+</head>
+<body>
+    <header class="store-header">
+        <nav class="site-nav" aria-label="Main navigation">
+            <a class="brand" href="{{ url_for('home') }}" aria-label="LEMA 2000 home">
+                <span>LEMA</span> <strong>2000</strong>
+            </a>
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-links">Meny</button>
+            <div class="nav-links" id="main-links">
+            <a href="{{ url_for('home') }}" class="{% if request.endpoint == 'home' %}active{% endif %}">Hjem</a>
+            <a href="{{ url_for('menu') }}" class="{% if request.endpoint == 'menu' %}active{% endif %}">Dagens tilbud</a>
+            <a href="{{ url_for('about') }}" class="{% if request.endpoint == 'about' %}active{% endif %}">Om oss</a>
+            <a href="{{ url_for('contact') }}" class="{% if request.endpoint == 'contact' %}active{% endif %}">Kontakt</a>
+            <a href="{{ url_for('cart') }}" class="cart-link {% if request.endpoint == 'cart' %}active{% endif %}">
+                <span aria-hidden="true">&#128722;</span>
+                <span>Handlekurv{% if cart_count %} <b class="cart-badge">{{ cart_count }}</b>{% endif %}</span>
+            </a>
+            {% if session.get('username') %}
+                <a href="{{ url_for('dashboard') }}" class="{% if request.endpoint == 'dashboard' %}active{% endif %}">Dashboard</a>
+                <form class="logout-form" action="{{ url_for('logout') }}" method="POST">
+                    <button class="nav-logout" type="submit">Logg ut</button>
+                </form>
+            {% else %}
+                <a href="{{ url_for('login') }}" class="{% if request.endpoint == 'login' %}active{% endif %}">Logg inn</a>
+            {% endif %}
+            </div>
+        </nav>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-list" aria-live="polite">
+                {% for category, message in messages %}
+                    <p class="flash {{ category }}">{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+
+    <footer class="site-footer">
+        <div class="footer-brand">LEMA <strong>2000</strong></div>
+        <p>&copy; {{ current_year }} LEMA 2000. Alle priser i norske kroner.</p>
+        <div>
+            <a href="{{ url_for('menu') }}">Menu</a>
+            <a href="{{ url_for('about') }}">About</a>
+            <a href="{{ url_for('contact') }}">Contact</a>
+        </div>
+    </footer>
+    <script>
+        const menuToggle = document.querySelector('.menu-toggle');
+        const mainLinks = document.querySelector('.nav-links');
+        if (menuToggle && mainLinks) {
+            menuToggle.addEventListener('click', () => {
+                const open = mainLinks.classList.toggle('open');
+                menuToggle.setAttribute('aria-expanded', String(open));
+            });
+        }
+    </script>
+</body>
+</html>
